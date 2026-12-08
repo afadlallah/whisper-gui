@@ -9,11 +9,13 @@
     modelOptions,
     outputFormatOptions,
     taskOptions
-  } from '$lib/whisperOptions.ts';
+  } from '#lib/whisperOptions.ts';
 
+  /** @type {File[]} */
   let files = [];
   let isProcessing = false;
   let links = '';
+  /** @type {Array<{ text?: string }>} */
   let taskResults = [];
 
   let options = { ...defaultAdvancedOptions };
@@ -22,10 +24,12 @@
 
   let isTaskComplete = false;
 
+  /** @param {Event & { currentTarget: EventTarget & HTMLInputElement }} event */
   function handleFileChange(event) {
-    files = Array.from(event.target.files);
+    files = Array.from(event.currentTarget.files ?? []);
   }
 
+  /** @param {Event} event */
   async function handleSubmit(event) {
     event.preventDefault();
     isProcessing = true;
@@ -61,11 +65,13 @@
     if (options.bestOf < options.beamSize) options.bestOf = options.beamSize;
   }
 
+  /** @param {Event & { target: HTMLInputElement }} event */
   function handleBeamSizeChange(event) {
     options.beamSize = parseInt(event.target.value);
     if (options.bestOf < options.beamSize) options.bestOf = options.beamSize;
   }
 
+  /** @param {Event & { target: HTMLInputElement }} event */
   function handleBestOfChange(event) {
     options.bestOf = parseInt(event.target.value);
     if (options.bestOf < options.beamSize) options.beamSize = options.bestOf;
@@ -75,8 +81,9 @@
     if (options.device === 'cpu') options.fp16 = false;
   }
 
+  /** @param {Event & { currentTarget: EventTarget & HTMLSelectElement }} event */
   function handleDeviceChange(event) {
-    options.device = event.target.value;
+    options.device = event.currentTarget.value;
     options.fp16 = options.device !== 'cpu';
   }
 
